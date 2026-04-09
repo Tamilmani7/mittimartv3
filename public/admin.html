@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MittiMart - Master Control</title>
+    <meta name="description" content="MittiMart admin portal for managing products, users, and orders.">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="authGate"><div class="auth-box"><div style="font-size: 3rem; margin-bottom: 16px;">&#128737;</div><h2>Master Control</h2><p style="color:#888; font-size: 0.9rem; margin: 8px 0 24px;">Enter the administrator passcode</p><input type="password" id="masterPasscode" placeholder="Passcode" autocomplete="off"><button onclick="checkPasscode()" class="btn-primary" style="margin-top: 14px; width: 100%;">Authenticate</button><div id="authError" style="color:#ef4444; margin-top:10px; font-size:0.85rem; display:none;">Invalid passcode. Try again.</div></div></div>
+    <div id="adminPortal" style="display:none;" class="layout-wrapper">
+        <aside class="sidebar">
+            <div class="brand"><span style="font-size:1.8rem;">&#127807;</span><div><div>MittiMart</div><div style="font-size:0.65rem;color:#94a3b8;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;">Master Control</div></div></div>
+            <nav class="side-nav">
+                <button id="navBtn_dashboard" class="nav-btn active" onclick="showAdminSection('dashboard', this)"><span>&#128202;</span> Dashboard</button>
+                <button id="navBtn_products" class="nav-btn" onclick="showAdminSection('products', this)"><span>&#128230;</span> Global Catalog</button>
+                <button id="navBtn_users" class="nav-btn" onclick="showAdminSection('users', this)"><span>&#128101;</span> Users</button>
+                <button id="navBtn_orders" class="nav-btn" onclick="showAdminSection('orders', this)"><span>&#128640;</span> Orders</button>
+                <button id="navBtn_farmers" class="nav-btn" onclick="showAdminSection('farmers', this)"><span>&#127806;</span> Farmers Hub</button>
+            </nav>
+            <div style="position:absolute; bottom:20px; left:0; right:0; padding: 0 20px;"><button class="btn-danger" style="width:100%; padding:12px; font-size:0.95rem;" onclick="masterLogout()">Log Out</button></div>
+        </aside>
+        <main class="content-area">
+            <header class="top-header"><h2 id="pageTitle">Platform Overview</h2><div style="display:flex; align-items:center; gap:8px;"><div style="width:9px; height:9px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981;"></div><span style="font-weight:600; font-size:0.9rem; color:#64748b;">System Online</span></div></header>
+            <div class="main-body">
+                <section id="dashboardView"><div class="stats-grid"><div class="stat-card"><h3 id="statRevenue">Rs.0</h3><p>Gross Merchandise Volume</p></div><div class="stat-card" style="border-top-color: #10b981;"><h3 id="statProfit" style="color:#10b981;">Rs.0.00</h3><p>Net Profit (10% Commission)</p></div><div class="stat-card" style="border-top-color: #ef4444;"><h3 id="statPayouts" style="color:#ef4444;">Rs.0</h3><p>Driver Fleet Payouts</p></div><div class="stat-card"><h3 id="statUsers">0</h3><p>Registered Accounts</p></div><div class="stat-card"><h3 id="statProducts">0</h3><p>Active Catalog Items</p></div><div class="stat-card"><h3 id="statOrders">0</h3><p>Total Orders</p></div><div class="stat-card" style="border-top-color: #f59e0b;"><h3 id="statPending" style="color:#f59e0b;">0</h3><p>Pending Orders</p></div><div class="stat-card" style="border-top-color: #3b82f6;"><h3 id="statActive" style="color:#3b82f6;">0</h3><p>Active Deliveries</p></div><div id="cardVerifiedFarmers" class="stat-card" style="border-top-color: #10b981; display:none;"><h3 id="statVerifiedFarmers" style="color:#10b981;">0</h3><p>Verified Farmers</p></div><div class="stat-card" style="border-top-color: #10b981;"><h3 id="statCompleted" style="color:#10b981;">0</h3><p>Completed Deliveries</p></div></div></section>
+                <section id="productsView" style="display:none;"><div class="table-container"><table><thead><tr><th>ID</th><th>Product</th><th>Seller</th><th>Price (Rs.)</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productsTableBody"></tbody></table></div></section>
+                <section id="usersView" style="display:none;"><div class="table-container"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="usersTableBody"></tbody></table></div></section>
+                <section id="ordersView" style="display:none;"><div class="table-container"><table><thead><tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Rider</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div></section>
+                <section id="farmersView" style="display:none;"><div class="table-container"><table><thead><tr><th>Farmer / ID</th><th>Address</th><th>Exp / Level</th><th>Status</th><th>Quality Review</th><th>Actions</th></tr></thead><tbody id="farmersTableBody"></tbody></table></div></section>
+            </div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="admin.js"></script>
+</body>
+</html>
